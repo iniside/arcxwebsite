@@ -2274,7 +2274,9 @@ in text editor</strong> and <strong>Reload</strong>. Left of the view is the <st
   as you typed it, keeping its byte order mark and line endings, and the preview reloads. The tab reads "Source*" while it holds unsaved text; the
   panels that write the document are then read-only under "Save or discard the Source changes" and <strong>Discard</strong> reloads the file. A file that is not
   plain UTF-8 with one kind of line ending opens read-only. If the file changed on disk, Save asks whether to overwrite it, load it from disk or cancel;
-  closing the window with unsaved text asks Save, Discard or Cancel. Selecting an element moves the cursor to its line.</li>
+  closing the window with unsaved text asks Save, Discard or Cancel. Line numbers run down the left side and the line with the cursor is
+  highlighted. Selecting an element moves the cursor to its line, marks that line and highlights the element's start tag; the marks are
+  not shown while the text has unsaved changes, come back after Save, Discard or undo, and show the start tag only when the file on disk is the one the preview was built from (read-only files show the line only).</li>
 </ul>
 <p>Each panel is a dockable tab: drag it to another dock, or open a closed one from the window menu of the preview tab. One
 layout is saved and shared by all documents.</p>
