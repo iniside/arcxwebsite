@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 480" width="860" height="480" role="img" aria-label="Animating 1,000 tiles: main-thread work per frame. Colour and background, transition: Chrome 16.8 ms, ArcRmlUI 5.4 ms; Colour and background, keyframes: Chrome 15 ms, ArcRmlUI 7.6 ms; transform, transition: Chrome 6.6 ms, ArcRmlUI 5.8 ms; transform, keyframes: Chrome 7.5 ms, ArcRmlUI 5.8 ms; width and height, transition: Chrome 17.5 ms, ArcRmlUI 15.3 ms; width and height, keyframes: Chrome 15.2 ms, ArcRmlUI 15.4 ms" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#111827">
+<title>Animating 1,000 tiles: main-thread work per frame</title>
+<rect x="0.5" y="0.5" width="859" height="479" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="24" y="34" font-size="17" font-weight="600">Animating 1,000 tiles: main-thread work per frame</text>
+<text x="24" y="56" fill="#4b5563">Lower is better. Chrome measured 2026-11-11, ArcRmlUI 2026-11-23, same machine and page.</text>
+<rect x="24" y="68" width="12" height="12" rx="3" fill="#f47230"/><text x="42" y="78.5">Chrome</text>
+<rect x="112.4" y="68" width="12" height="12" rx="3" fill="#257de0"/><text x="130.4" y="78.5">ArcRmlUI</text>
+<line x1="250" y1="90" x2="250" y2="418" stroke="#e5e7eb" stroke-width="1"/><text x="250" y="436" text-anchor="middle" fill="#4b5563" font-size="12">0</text>
+<line x1="380" y1="90" x2="380" y2="418" stroke="#e5e7eb" stroke-width="1"/><text x="380" y="436" text-anchor="middle" fill="#4b5563" font-size="12">5</text>
+<line x1="510" y1="90" x2="510" y2="418" stroke="#e5e7eb" stroke-width="1"/><text x="510" y="436" text-anchor="middle" fill="#4b5563" font-size="12">10</text>
+<line x1="640" y1="90" x2="640" y2="418" stroke="#e5e7eb" stroke-width="1"/><text x="640" y="436" text-anchor="middle" fill="#4b5563" font-size="12">15.0</text>
+<line x1="770" y1="90" x2="770" y2="418" stroke="#e5e7eb" stroke-width="1"/><text x="770" y="436" text-anchor="middle" fill="#4b5563" font-size="12">20 ms</text>
+<text x="238" y="119.5" text-anchor="end">Colour and background, transition</text>
+<path d="M250,96 h432.79999999999995 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-432.79999999999995 z" fill="#f47230"/><text x="692.8" y="109.5" font-size="12">16.8</text>
+<path d="M250,116 h136.39999999999998 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-136.39999999999998 z" fill="#257de0"/><text x="396.4" y="129.5" font-size="12">5.4</text>
+<text x="238" y="175.5" text-anchor="end">Colour and background, keyframes</text>
+<path d="M250,152 h386 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-386 z" fill="#f47230"/><text x="646" y="165.5" font-size="12">15</text>
+<path d="M250,172 h193.60000000000002 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-193.60000000000002 z" fill="#257de0"/><text x="453.6" y="185.5" font-size="12">7.6</text>
+<text x="238" y="231.5" text-anchor="end">transform, transition</text>
+<path d="M250,208 h167.60000000000002 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-167.60000000000002 z" fill="#f47230"/><text x="427.6" y="221.5" font-size="12">6.6</text>
+<path d="M250,228 h146.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-146.8 z" fill="#257de0"/><text x="406.8" y="241.5" font-size="12">5.8</text>
+<text x="238" y="287.5" text-anchor="end">transform, keyframes</text>
+<path d="M250,264 h191 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-191 z" fill="#f47230"/><text x="451" y="277.5" font-size="12">7.5</text>
+<path d="M250,284 h146.8 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-146.8 z" fill="#257de0"/><text x="406.8" y="297.5" font-size="12">5.8</text>
+<text x="238" y="343.5" text-anchor="end">width and height, transition</text>
+<path d="M250,320 h451 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-451 z" fill="#f47230"/><text x="711" y="333.5" font-size="12">17.5</text>
+<path d="M250,340 h393.79999999999995 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-393.79999999999995 z" fill="#257de0"/><text x="653.8" y="353.5" font-size="12">15.3</text>
+<text x="238" y="399.5" text-anchor="end">width and height, keyframes</text>
+<path d="M250,376 h391.20000000000005 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-391.20000000000005 z" fill="#f47230"/><text x="651.2" y="389.5" font-size="12">15.2</text>
+<path d="M250,396 h396.4 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-396.4 z" fill="#257de0"/><text x="656.4" y="409.5" font-size="12">15.4</text>
+<line x1="250" y1="90" x2="250" y2="418" stroke="#4b5563" stroke-width="1"/>
+<text x="24" y="464" fill="#4b5563" font-size="12">Chrome: main thread only (style, layout, paint), compositor and raster not counted. ArcRmlUI: UI thread view frame.</text>
+</svg>

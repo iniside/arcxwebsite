@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 256" width="860" height="256" role="img" aria-label="Animating the colour of 1,000 tiles: frames per second. Colour and background, keyframes: Chrome 9-12 FPS FPS, ArcRmlUI 64 FPS FPS; Colour and background, transition: Chrome 9-12 FPS FPS, ArcRmlUI 68 FPS FPS" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#111827">
+<title>Animating the colour of 1,000 tiles: frames per second</title>
+<rect x="0.5" y="0.5" width="859" height="255" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="24" y="34" font-size="17" font-weight="600">Animating the colour of 1,000 tiles: frames per second</text>
+<text x="24" y="56" fill="#4b5563">Higher is better. Both measured 2026-11-10 on the same machine and page.</text>
+<rect x="24" y="68" width="12" height="12" rx="3" fill="#f47230"/><text x="42" y="78.5">Chrome</text>
+<rect x="112.4" y="68" width="12" height="12" rx="3" fill="#257de0"/><text x="130.4" y="78.5">ArcRmlUI</text>
+<line x1="250" y1="90" x2="250" y2="194" stroke="#e5e7eb" stroke-width="1"/><text x="250" y="212" text-anchor="middle" fill="#4b5563" font-size="12">0</text>
+<line x1="380" y1="90" x2="380" y2="194" stroke="#e5e7eb" stroke-width="1"/><text x="380" y="212" text-anchor="middle" fill="#4b5563" font-size="12">20</text>
+<line x1="510" y1="90" x2="510" y2="194" stroke="#e5e7eb" stroke-width="1"/><text x="510" y="212" text-anchor="middle" fill="#4b5563" font-size="12">40</text>
+<line x1="640" y1="90" x2="640" y2="194" stroke="#e5e7eb" stroke-width="1"/><text x="640" y="212" text-anchor="middle" fill="#4b5563" font-size="12">60</text>
+<line x1="770" y1="90" x2="770" y2="194" stroke="#e5e7eb" stroke-width="1"/><text x="770" y="212" text-anchor="middle" fill="#4b5563" font-size="12">80 FPS</text>
+<text x="238" y="119.5" text-anchor="end">Colour and background, keyframes</text>
+<path d="M250,96 h64.25 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-64.25 z" fill="#f47230"/><text x="324.25" y="109.5" font-size="12">9-12 FPS</text>
+<path d="M250,116 h412 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-412 z" fill="#257de0"/><text x="672" y="129.5" font-size="12">64 FPS</text>
+<text x="238" y="175.5" text-anchor="end">Colour and background, transition</text>
+<path d="M250,152 h64.25 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-64.25 z" fill="#f47230"/><text x="324.25" y="165.5" font-size="12">9-12 FPS</text>
+<path d="M250,172 h438 a4,4 0 0 1 4,4 v10 a4,4 0 0 1 -4,4 h-438 z" fill="#257de0"/><text x="698" y="185.5" font-size="12">68 FPS</text>
+<line x1="250" y1="90" x2="250" y2="194" stroke="#4b5563" stroke-width="1"/>
+<text x="24" y="240" fill="#4b5563" font-size="12">Chrome drew a frame every 83-108 ms, a long animation frame on each one, most likely raster of the repainted tiles.</text>
+</svg>

@@ -1645,6 +1645,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#against-chrome" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Against Chrome
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2189,6 +2200,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#against-chrome" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Against Chrome
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2379,8 +2401,43 @@ run of each, 2026-11-23 or 2026-11-24; the average over the run):</p>
 </tr>
 </tbody>
 </table>
-<p><strong>A large page.</strong> A test document of about 43,700 elements takes about half a second of layout to open; use <code>:virtual</code>
+<p><strong>A large page.</strong> A test document of about 43,700 elements takes about 0.44 s to open; use <code>:virtual</code>
 for long lists.</p>
+<h2 id="against-chrome">Against Chrome<a class="headerlink" href="#against-chrome" title="Permanent link">&para;</a></h2>
+<p>The same pages run in Chrome on the same machine. Chrome's numbers are its main-thread work from a Chrome trace
+(style, layout and paint; compositor and raster not counted); ours are the UI-thread view frame. Dates are on each
+chart; the pages did not change between the runs.</p>
+<p><img alt="Bar chart: main-thread work per frame animating 1,000 tiles, Chrome against ArcRmlUI in ms; colour and background transition 16.8 against 5.4, keyframes 15.0 against 7.6; transform transition 6.6 against 5.8, keyframes 7.5 against 5.8; width and height transition 17.5 against 15.3, keyframes 15.2 against 15.4" src="../images/perf-chrome-animations.svg" /></p>
+<p><img alt="Bar chart: frames per second animating the colour of 1,000 tiles; Chrome 9-12 FPS for both keyframes and transition, ArcRmlUI 64 and 68 FPS" src="../images/perf-chrome-fps.svg" /></p>
+<p>In the colour animation Chrome drew a frame only every 83-108 ms, with a long animation frame on each one, most likely
+raster of the 1,000 repainted tiles, which neither side counts in the work per frame.</p>
+<p><strong>Demo hub screens.</strong> Chrome runs the React prototype of the hub; only its engine part (style, layout, paint, median per
+step) is compared, without the prototype's own JavaScript.</p>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Chrome engine, median (ms)</th>
+<th>ArcRmlUI, average / worst frame (ms)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arrow key moves focus</td>
+<td>1.9-5.1</td>
+<td>1.6-2.6 / 4.6-6.3</td>
+</tr>
+<tr>
+<td>Build a tab (Chrome rebuilds it on every switch; ours: first visit)</td>
+<td>8-24</td>
+<td>1.2-3.5 / 9.6-26.9</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Bar chart: a large page of 43,700 elements, Chrome against ArcRmlUI in ms; class change layout 39.0 against 62.0, class change whole frame 41.5 against 96.9, opening the page 153 against 441" src="../images/perf-chrome-large-page.svg" /></p>
+<p>On the large page Chrome is still faster: 1.6x on layout, 2.3x on the whole frame of a class change and 2.9x on
+opening. The gap is closing:</p>
+<p><img alt="Bar chart: large page, times slower than Chrome; class change whole frame 16x on 2026-11-10 and 2.3x now; opening the page 9x on 2026-11-10 and 2.9x now" src="../images/perf-chrome-progress.svg" /></p>
 
 
 
