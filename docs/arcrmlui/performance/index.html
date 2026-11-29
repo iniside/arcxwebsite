@@ -2401,7 +2401,7 @@ run of each, 2026-11-23 or 2026-11-24; the average over the run):</p>
 </tr>
 </tbody>
 </table>
-<p><strong>A large page.</strong> A test document of about 43,700 elements takes about 0.44 s to open; use <code>:virtual</code>
+<p><strong>A large page.</strong> A test document of about 43,700 elements takes about 0.4 s to open; use <code>:virtual</code>
 for long lists.</p>
 <h2 id="against-chrome">Against Chrome<a class="headerlink" href="#against-chrome" title="Permanent link">&para;</a></h2>
 <p>The same pages run in Chrome on the same machine. Chrome's numbers are its main-thread work from a Chrome trace
@@ -2434,10 +2434,10 @@ step) is compared, without the prototype's own JavaScript.</p>
 </tr>
 </tbody>
 </table>
-<p><img alt="Bar chart: a large page of 43,700 elements, Chrome against ArcRmlUI in ms; class change layout 39.0 against 62.0, class change whole frame 41.5 against 96.9, opening the page 153 against 441" src="../images/perf-chrome-large-page.svg" /></p>
-<p>On the large page Chrome is still faster: 1.6x on layout, 2.3x on the whole frame of a class change and 2.9x on
+<p><img alt="Bar chart: a large page of 43,700 elements, Chrome against ArcRmlUI in ms; class change layout 39.0 against 62.0, class change whole frame 41.5 against 96.9, opening the page 153 against 407" src="../images/perf-chrome-large-page.svg" /></p>
+<p>On the large page Chrome is still faster: 1.6x on layout, 2.3x on the whole frame of a class change and 2.6x on
 opening. The gap is closing:</p>
-<p><img alt="Bar chart: large page, times slower than Chrome; class change whole frame 16x on 2026-11-10 and 2.3x now; opening the page 9x on 2026-11-10 and 2.9x now" src="../images/perf-chrome-progress.svg" /></p>
+<p><img alt="Bar chart: large page, times slower than Chrome; class change whole frame 16x on 2026-11-10 and 2.3x now; opening the page 9x on 2026-11-10 and 2.6x now" src="../images/perf-chrome-progress.svg" /></p>
 
 
 
