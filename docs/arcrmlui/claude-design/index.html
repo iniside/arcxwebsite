@@ -1314,6 +1314,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2325,12 +2352,19 @@ download that icon from <a href="https://lucide.dev">lucide.dev</a> as SVG and s
   <code>body.theme-&lt;name&gt;</code> rule. Each theme rule also holds the tokens the <code>themes.js</code> preset loop derives (the overlay
   fallbacks, the <code>--ui-ornament-1</code>/<code>-2</code> level flags). Without a <code>themes.js</code> the run warns and writes no <code>tokens.rcss</code>. The font families the
   tokens name need an <code>@font-face</code> in one of your <a href="../project-setup/#fonts">font sheets</a>.</li>
+<li><code>&lt;Name&gt;.styles.rcss</code> for every other local stylesheet the mockups link (<code>&lt;link rel="stylesheet" href="./Menu.css"&gt;</code>
+  gives <code>Menu.styles.rcss</code>), so a design may keep its styles in one shared stylesheet. Its rules, <code>@keyframes</code> and
+  <code>@media</code> blocks are written as is, with the font families mapped as in <code>tokens.rcss</code>; an <code>@import</code>, <code>@font-face</code>,
+  <code>@supports</code> or other at-rule and a nested rule are left out with a <code>manual</code> entry and their line. A linked file that
+  does not exist fails the run; remote stylesheets (web fonts) are ignored. A component file cannot link a style sheet:
+  when no converted screen links the sheet, the report names the components, and every document that imports them
+  links it in its <code>&lt;head&gt;</code>.</li>
 <li>For each component (a file that declares its own props): <code>&lt;Name&gt;.rml</code>, a <code>&lt;component&gt;</code> with one <code>&lt;prop&gt;</code> per
   prop and its default, and <code>&lt;Name&gt;.rcss</code>. Fixed styles become classes (<code>dk-&lt;name&gt;</code> on the root); a style that changes
   with a true/false or a choice prop becomes a modifier class switched by <code>class:*</code>; a style that follows a number
   becomes <code>style:*</code>. Hover styles apply to <code>:hover</code> and <code>:focus-visible</code>.</li>
-<li>For each screen (a file that imports components and declares no props): a document that links <code>tokens.rcss</code> and its own
-  <code>.rcss</code>, with <code>:model</code> on <code>&lt;body&gt;</code>. Imports name the components by <a href="../glossary/#package-path">package path</a> in the
+<li>For each screen (a file that imports components and declares no props): a document that links <code>tokens.rcss</code>, the
+  shared stylesheets its mockup links and its own <code>.rcss</code>, with <code>:model</code> on <code>&lt;body&gt;</code>. Imports name the components by <a href="../glossary/#package-path">package path</a> in the
   <code>--dest</code> folder.</li>
 </ul>
 <p>Files with no <code>&lt;x-dc&gt;</code> template, and the pages named <code>GameUI</code>, <code>Components</code>, <code>Style Guide</code>, <code>HudDebug</code>,
@@ -2373,7 +2407,7 @@ The ones you meet most:</p>
 </tr>
 <tr>
 <td><code>... the focused look prop is a :focus-visible rule, not data</code></td>
-<td>Write the look as a <code>:focus-visible</code> rule.</td>
+<td>Write the look as a <code>:focus-visible</code> rule (<code>:focus</code> when the mockup's click handler also sets the prop; the message names the pseudo-class).</td>
 </tr>
 </tbody>
 </table>

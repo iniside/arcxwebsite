@@ -1314,6 +1314,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2123,13 +2150,6 @@
 (the category in the table is the group inside that page), or in <code>Config/DefaultGame.ini</code> under
 <code>[/Script/ArcRmlUI.ArcRmlUISettings]</code>. A property that is a list takes one <code>+Name=...</code> line per entry. <strong>Restart</strong> is yes
 when changing the property in Project Settings makes the editor ask you to restart it.</p>
-<div class="highlight"><pre><span></span><code><span class="k">[/Script/ArcRmlUI.ArcRmlUISettings]</span>
-<span class="na">GenericFontFamilies</span><span class="o">=</span><span class="s">(("sans-serif", "Arc Samples Sans"))</span>
-<span class="na">FallbackFontFamily</span><span class="o">=</span><span class="s">Arc Samples Sans</span>
-<span class="na">+FontSheets</span><span class="o">=</span><span class="s">/ArcRmlUISamples/UI/Rml/Fonts/Fonts.rcss</span>
-</code></pre></div>
-<p>The example sets one generic family, a fallback family and one font sheet, which is the ArcRmlUISamples font that declares <code>Arc Samples Sans</code>. A map such as
-<strong>Generic Font Families</strong> is one parenthesised list of <code>("key", "value")</code> pairs.</p>
 <table>
 <thead>
 <tr>
@@ -2142,30 +2162,6 @@ when changing the property in Project Settings makes the editor ask you to resta
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Generic Font Families</td>
-<td><code>GenericFontFamilies</code></td>
-<td>Fonts</td>
-<td>empty</td>
-<td>yes</td>
-<td>Maps a generic family name such as <code>sans-serif</code> to a declared family.</td>
-</tr>
-<tr>
-<td>Fallback Font Family</td>
-<td><code>FallbackFontFamily</code></td>
-<td>Fonts</td>
-<td>empty</td>
-<td>yes</td>
-<td>The family text is drawn with when no style sets one.</td>
-</tr>
-<tr>
-<td>Font Sheets</td>
-<td><code>FontSheets</code></td>
-<td>Fonts</td>
-<td>empty</td>
-<td>yes</td>
-<td>The font sheets, by <a href="../glossary/#package-path">package path</a>, one entry each. With none, no font is loaded and text draws nothing: the plugin ships no font, and a warning that starts "No font face defined" is logged. See <a href="../project-setup/#fonts">Project setup</a>.</td>
-</tr>
 <tr>
 <td>Layer Order</td>
 <td><code>LayerOrder</code></td>

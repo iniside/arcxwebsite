@@ -1479,6 +1479,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2532,7 +2559,7 @@ FocusRequest sample has three "Go to" buttons, each bumping a counter that one t
 <ul>
 <li>The first value never focuses. Every later change to a value that is not empty focuses the element, so a view model adds
   1 to an <code>int32</code> for each request.</li>
-<li>The focus moves like a navigation move: the element gets <code>:focus-visible</code>, scrolls into view, and its focus area becomes
+<li>The focus moves like a navigation move: the element scrolls into view and gets <code>:focus-visible</code> only while keyboard or gamepad navigation is on (or the previous focus had it), as Chrome's <code>focus()</code>; after a click it gets <code>:focus</code> only, and its focus area becomes
   the active one. Focus areas do not confine it, so a request can leave the area focus is in.</li>
 <li>A request on an element that is hidden, disabled or not focusable does nothing. Several requests before one frame give
   one move to the last element.</li>

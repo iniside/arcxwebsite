@@ -1457,6 +1457,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2323,36 +2350,42 @@ declare draws nothing and logs <code>Could not find sprite</code>.</p>
 <span class="p">&lt;</span><span class="nt">svg</span> <span class="na">class</span><span class="o">=</span><span class="s">"im-inline im-inline-blue"</span> <span class="na">viewBox</span><span class="o">=</span><span class="s">"0 0 24 24"</span> <span class="na">width</span><span class="o">=</span><span class="s">"64"</span> <span class="na">height</span><span class="o">=</span><span class="s">"64"</span><span class="p">&gt;&lt;</span><span class="nt">path</span> <span class="na">d</span><span class="o">=</span><span class="s">"M12 2 L22 21 L2 21 Z"</span> <span class="na">fill</span><span class="o">=</span><span class="s">"currentColor"</span><span class="p">/&gt;&lt;/</span><span class="nt">svg</span><span class="p">&gt;</span>
 </code></pre></div>
 <ul>
-<li><code>&lt;svg src="..."&gt;</code> draws an SVG file, sharp at any size.</li>
-<li>An <code>&lt;svg&gt;</code> without <code>src</code> draws its own content.</li>
-<li><code>currentColor</code> takes the element's CSS <code>color</code>, so one shape serves every colour: <code>.im-inline-blue</code> sets <code>color: #3a86ff</code>
-  and <code>.im-inline-green</code> sets <code>color: #3ccf6e</code>. This applies when the SVG text contains <code>currentColor</code> (case-sensitive) and
-  the <code>&lt;svg&gt;</code> has no <code>color</code> attribute.</li>
-<li><code>stroke-width</code> on the <code>&lt;svg&gt;</code> replaces the stroke width of the SVG's root, so one line icon can be drawn thinner or
-  bolder.</li>
-<li><code>width</code> and <code>height</code> set the size; without them the size comes from the SVG. <code>viewBox</code> and <code>preserveAspectRatio</code>
-  work as in a browser, and so do <code>object-fit</code> and <code>object-position</code>. The SVG is converted to pixels at the size it is
-  drawn, and again when that size or its colour changes.</li>
+<li><code>&lt;svg src="..."&gt;</code> draws an SVG file via lunasvg, sharp at any size. <code>stroke-width</code> on <code>&lt;svg src&gt;</code> replaces the root
+  stroke width, and when the file contains <code>currentColor</code> (case-sensitive) with no root <code>color</code> attribute it follows
+  the element's CSS <code>color</code>.</li>
+<li>An <code>&lt;svg&gt;</code> without <code>src</code> parses its SVG children (<code>g</code>, <code>path</code>, <code>circle</code>, <code>ellipse</code>, <code>rect</code>, <code>line</code>, <code>polyline</code>,
+  <code>polygon</code>, <code>defs</code>, <code>use</code>, <code>linearGradient</code>, <code>radialGradient</code>, <code>stop</code>, <code>clipPath</code>, <code>mask</code>, <code>text</code>, <code>tspan</code>) as real
+  DOM elements drawn from tessellated geometry. Document style sheets, <code>:hover</code>, CSS transitions, <code>@keyframes</code>
+  (including <code>stroke-dasharray</code> and <code>stroke-dashoffset</code> with <code>pathLength="1"</code>), <code>attr:*</code> bindings, and per-shape
+  hit-testing reach them directly. Presentation attributes (<code>fill</code>, <code>stroke</code>, <code>stroke-width</code>, and so on) cascade below
+  document style rules, as in a browser.</li>
+<li><code>width</code> and <code>height</code> set the size; without them the size comes from the SVG (<code>viewBox</code>, or 300 by 150 by default
+  for inline <code>&lt;svg&gt;</code>). <code>viewBox</code> and <code>preserveAspectRatio</code> work as in a browser, and so do <code>object-fit</code> and
+  <code>object-position</code>. A file <code>&lt;svg src&gt;</code> is converted to pixels at its drawn size, and again when that size or its
+  colour changes.</li>
 <li>The <code>svg</code> decorator draws an SVG file in an element's box: <code>decorator: svg(Images/Star.svg)</code>, or
   <code>svg(Images/Star.svg crop-to-content)</code> to draw only the part of the drawing that has content.</li>
-<li><code>&lt;img&gt;</code>, <code>url()</code>, <code>image()</code>, masks and <code>@spritesheet</code> do not read SVG: the file draws nothing and the log says
-  <code>has an unsupported image format</code>.</li>
+<li><code>&lt;img&gt;</code>, <code>url()</code>, <code>image()</code>, CSS image masks and <code>@spritesheet</code> do not read SVG files: the file draws nothing and the
+  log says <code>has an unsupported image format</code>. (<code>url(#id)</code> inside SVG <code>fill</code>, <code>stroke</code>, <code>clip-path</code>, <code>mask</code>, and <code>filter</code> resolves
+  inline SVG definitions in the document.)</li>
 </ul>
 <h3 id="what-an-svg-can-contain">What an SVG can contain<a class="headerlink" href="#what-an-svg-can-contain" title="Permanent link">&para;</a></h3>
-<p>SVG files and inline <code>&lt;svg&gt;</code> content are drawn by lunasvg.</p>
+<p>Inline <code>&lt;svg&gt;</code> and file <code>&lt;svg src&gt;</code> use separate paths:</p>
 <ul>
-<li>Drawn: shapes and paths, groups, <code>use</code> and <code>symbol</code>, linear and radial gradients, patterns, clip paths, masks,
-  markers, opacity, and a <code>&lt;style&gt;</code> element inside the SVG with type, class, id and attribute selectors.</li>
-<li>Not drawn: filters, animation (<code>animate</code>, <code>set</code>), <code>foreignObject</code>, <code>switch</code> and <code>textPath</code>. An element of a kind
-  that is not drawn is skipped with everything inside it.</li>
-<li><code>use</code> names an element of the same SVG (<code>href="#id"</code>), not one in another file. An <code>&lt;image&gt;</code> inside an SVG draws
-  an embedded <code>data:</code> image; a path to another file is not resolved against the document and does not ship.</li>
-<li><code>&lt;text&gt;</code> takes its font from the operating system's font folder, not from the plugin's <a href="../project-setup/#fonts">font sheets</a>,
-  so the text can look different or be missing on another machine or platform. Convert text to paths before
-  saving the SVG.</li>
-<li>The document's style sheets do not reach the shapes inside an inline <code>&lt;svg&gt;</code>; <code>color</code> reaches them through
-  <code>currentColor</code>.</li>
+<li><strong>Inline <code>&lt;svg&gt;</code></strong>: draws shapes and paths, <code>g</code>, <code>defs</code> and <code>use</code> (<code>href="#id"</code>), linear and radial gradients (up to
+  16 stops, <code>pad</code> and <code>repeat</code> spread; focal points <code>fx</code>/<code>fy</code> and <code>spreadMethod="reflect"</code> fall back to center/pad),
+  <code>clipPath</code>, <code>mask</code> (<code>luminance</code> and <code>alpha</code> <code>mask-type</code>), <code>filter</code> (<code>feGaussianBlur</code>, <code>feOffset</code>, <code>feFlood</code>, <code>feComposite</code>, <code>feMerge</code>, <code>feColorMatrix</code>, <code>feBlend</code>; see below), and <code>&lt;text&gt;</code>/<code>&lt;tspan&gt;</code> (using the document's
+  <a href="../project-setup/#fonts">font sheets</a>; fill only, no stroked text or <code>textPath</code>). Style children from <code>&lt;head&gt;</code>
+  <code>&lt;style&gt;</code> blocks (also inside the <code>&lt;svg&gt;</code>, where Illustrator and Figma exports put them; the sheet applies to the whole document) or linked <code>.rcss</code> sheets. <code>mix-blend-mode</code> and <code>isolation</code> work on its nodes. Not drawn: other filter primitives,
+  <code>marker</code>, <code>pattern</code>, <code>image</code>, <code>foreignObject</code>, <code>switch</code>, and SMIL <code>animate</code>/<code>set</code>.</li>
+<li><strong>File <code>&lt;svg src&gt;</code> and <code>svg</code> decorator (lunasvg)</strong>: draw shapes, paths, groups, <code>use</code> and <code>symbol</code>, linear and radial
+  gradients, patterns, clip paths, masks, markers, opacity, embedded <code>data:</code> <code>&lt;image&gt;</code>s, and <code>&lt;style&gt;</code> blocks inside the
+  <code>.svg</code> file itself. <code>&lt;text&gt;</code> takes its font from the operating system's font folder rather than the plugin's font
+  sheets (convert text to paths before saving the file), and document style sheets do not reach inside <code>&lt;svg src&gt;</code>
+  beyond <code>currentColor</code> and root <code>stroke-width</code>. Not drawn: filters, SMIL animation (<code>animate</code>, <code>set</code>),
+  <code>foreignObject</code>, <code>switch</code>, and <code>textPath</code>.</li>
 </ul>
+<p>An inline <code>filter="url(#id)"</code> on a shape or group draws the primitives listed above over a <code>filterUnits</code> and <code>primitiveUnits</code> region, with the blur on the GPU. Transform animations inside the filtered content, under an SVG <code>clip-path</code> and under an SVG <code>mask</code> also run on the GPU. These stay on the CPU: an animated <code>opacity</code> or transform on the filtered node and its ancestors, a translate with a non-zero <code>%</code> axis, a transform inside <code>&lt;mask&gt;</code> content, and a transform below a group whose <code>clipPathUnits</code> or mask units are <code>objectBoundingBox</code>. A <code>filter</code> on the root <code>&lt;svg&gt;</code>, on an HTML element, inside <code>@keyframes</code>, or from <code>var()</code> takes only the CSS filter functions; <code>url(#id)</code> mixed with them is invalid. <code>flood-color</code> and <code>flood-opacity</code> are read as attributes only. The glow of an <code>objectBoundingBox</code> region can extend past a moving shape, because the region is sized at record time. Details: <code>.agents/contracts/limits.md</code> of the plugin.</p>
 <h2 id="texture-assets">Texture assets<a class="headerlink" href="#texture-assets" title="Permanent link">&para;</a></h2>
 <div class="highlight"><span class="filename">Images.rml</span><pre><span></span><code><span class="p">&lt;</span><span class="nt">img</span> <span class="na">class</span><span class="o">=</span><span class="s">"im-box"</span> <span class="na">src</span><span class="o">=</span><span class="s">"asset:/ArcRmlUISamples/UI/Rml/Images/T_Sample_Picture.T_Sample_Picture"</span> <span class="na">width</span><span class="o">=</span><span class="s">"64"</span> <span class="na">height</span><span class="o">=</span><span class="s">"64"</span><span class="p">/&gt;</span>
 </code></pre></div>
@@ -2415,8 +2448,8 @@ field, in a Blueprint's class defaults or set from C++. Use <code>FArcRmlImageRe
 in a document.</p>
 <h2 id="drawing-is-asynchronous">Drawing is asynchronous<a class="headerlink" href="#drawing-is-asynchronous" title="Permanent link">&para;</a></h2>
 <p>A file image (<code>&lt;img&gt;</code>, <code>fill-image</code>, an image in a <code>decorator</code> property, a sprite sheet) is decoded in the background and draws nothing
-until it is ready, typically within one or two drawn frames. An SVG is converted to pixels the same way and keeps the last
-image while a new size or colour is converted. A file that cannot be decoded logs <code>Could not load texture</code> once.</p>
+until it is ready, typically within one or two drawn frames. A file <code>&lt;svg src&gt;</code> is converted to pixels the same way and keeps the last
+image while a new size or colour is converted. Inline <code>&lt;svg&gt;</code> draws immediately from tessellated geometry (its <code>&lt;text&gt;</code> elements appear as soon as their font glyphs are ready). A file that cannot be decoded logs <code>Could not load texture</code> once.</p>
 
 
 

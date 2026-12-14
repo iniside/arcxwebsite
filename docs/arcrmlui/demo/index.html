@@ -1534,6 +1534,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2582,8 +2609,8 @@ The Hub class there must be the one <code>Hub.rml</code> declares.</p>
 <li>Copy the screen's document and style sheet from <code>Content/UI/Rml/Demo/</code>, and the components it imports from
    <code>Content/UI/Rml/Demo/Components/</code>. Components are imported by package path
    (<code>/ArcRmlUIDemo/UI/Rml/Demo/Components/Button</code>), so either keep the plugin and import from it, or rewrite the paths.</li>
-<li>Link the fonts sheet, <code>Content/UI/Rml/Fonts/Fonts.rcss</code>, as the document does: fonts load only through <code>@font-face</code>
-   rules, and the project must list the sheet in its <a href="../project-setup/#fonts">font settings</a>.</li>
+<li>Link the fonts sheet, <code>Content/UI/Rml/Fonts/Fonts.rcss</code>, as the document does: a document has only the faces of
+   the sheets it links (<a href="../project-setup/#fonts">Project setup, Fonts</a>).</li>
 <li>Replace the view model. A document declares it in its <code>&lt;head&gt;</code> with a class and a source; the demo uses
    <code>resolver="/Script/ArcRmlUIDemo.ArcRmlDemoViewModelResolver"</code>, which hands out one instance per player while the demo
    runs. In your game use another <a href="../view-models/">source</a> (<code>context</code>, <code>create</code>, <code>manual</code> or <code>path</code>) and keep the field and

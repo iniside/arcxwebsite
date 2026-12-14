@@ -1440,6 +1440,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2273,8 +2300,10 @@ files load.</p>
   <code>charset</code>, <code>viewport</code> and the like are errors.</li>
 <li><code>&lt;viewmodel&gt;</code>: the data a document reads, see <a href="../view-models/">View models</a>.</li>
 </ul>
-<p>An inline <code>&lt;style&gt;</code>, a <code>&lt;script&gt;</code>, <code>&lt;template&gt;</code>, <code>&lt;link type="text/template"&gt;</code> and <code>&lt;body template&gt;</code> are compile errors.
-Styles go in a linked <code>.rcss</code> file; the <code>style</code> attribute works.</p>
+<p>A document <code>&lt;style&gt;</code> works in the head, the body and inside an inline <code>&lt;svg&gt;</code>: it is one document-wide sheet (never scoped to
+the <code>&lt;svg&gt;</code>) compiled into the <code>.rmlc</code>, with <code>media</code> and <code>type</code> (<code>text/css</code> or <code>text/rcss</code>) as its only attributes. A <code>&lt;style&gt;</code> in
+a component or view file, a <code>&lt;script&gt;</code>, <code>&lt;template&gt;</code>, <code>&lt;link type="text/template"&gt;</code> and <code>&lt;body template&gt;</code> are compile errors;
+a component's styles go in a linked <code>.rcss</code> file. The <code>style</code> attribute works.</p>
 <p>The converter turns an HTML page into this. <a href="../converter/#an-example">An example</a> shows the Converter sample's page and
 its result. The changed lines: the <code>&lt;!DOCTYPE&gt;</code>, <code>&lt;meta charset&gt;</code>, the two font <code>&lt;link&gt;</code> tags, the <code>&lt;script&gt;</code> and the
 <code>onclick</code> are gone, <code>&lt;html&gt;</code> is <code>&lt;rml&gt;</code>, <code>page.css</code> is linked as <code>page.rcss</code> with <code>type="text/rcss"</code>, and <code>&lt;br&gt;</code> is <code>&lt;br/&gt;</code>.</p>

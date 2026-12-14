@@ -1440,6 +1440,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2252,7 +2279,7 @@
 
 <h1 id="project-setup">Project setup<a class="headerlink" href="#project-setup" title="Permanent link">&para;</a></h1>
 <p>What a project needs before it opens its first ArcRmlUI document. A document that only shows information
-(<code>input-mode</code> <code>game</code>, as in the <a href="../quick-start/">Quick start</a>) needs the plugin and a font; a menu that takes keys
+(<code>input-mode</code> <code>game</code>, as in the <a href="../quick-start/">Quick start</a>) needs the plugin and a linked font sheet; a menu that takes keys
 and the gamepad also needs the <a href="#input-for-menus">input setup</a>.</p>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <ul>
@@ -2292,42 +2319,21 @@ folder that can contain content, and are named by <a href="../glossary/#package-
 <code>Content/UI/Rml/Menu.rml</code> of the project. The guide and the samples keep them under <code>UI/Rml/</code>. They show in the
 Content Browser next to the assets.</p>
 <h2 id="fonts">Fonts<a class="headerlink" href="#fonts" title="Permanent link">&para;</a></h2>
-<p>ArcRmlUI ships no font. A project declares its fonts in font sheets: style sheets with <code>@font-face</code> rules, loaded
-at start; their fonts serve every document. The samples' font sheet:</p>
+<p>ArcRmlUI ships no font. A project declares its fonts in a font sheet: a style sheet with <code>@font-face</code> rules. A
+document has only the faces of the style sheets it links, so each document links its plugin's font sheet. The samples'
+font sheet:</p>
 <div class="highlight"><span class="filename">Fonts/Fonts.rcss</span><pre><span></span><code><span class="p">@</span><span class="k">font-face</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">font-family</span><span class="o">:</span><span class="w"> </span><span class="s1">'Arc Samples Sans'</span><span class="o">;</span>
 <span class="w">    </span><span class="nt">src</span><span class="o">:</span><span class="w"> </span><span class="o">/</span><span class="nt">ArcRmlUISamples</span><span class="o">/</span><span class="nt">UI</span><span class="o">/</span><span class="nt">Rml</span><span class="o">/</span><span class="nt">Fonts</span><span class="o">/</span><span class="nt">AtkinsonHyperlegible-Regular</span><span class="p">.</span><span class="nc">ttf</span><span class="o">;</span>
+<span class="w">    </span><span class="nt">-rmlui-generic</span><span class="o">:</span><span class="w"> </span><span class="nt">sans-serif</span><span class="o">;</span>
+<span class="w">    </span><span class="nt">-rmlui-fallback-face</span><span class="o">:</span><span class="w"> </span><span class="nt">true</span><span class="o">;</span>
 <span class="p">}</span>
 </code></pre></div>
-<p>In <strong>Project Settings &gt; Game &gt; ArcRmlUI &gt; Fonts</strong> (<code>Config/DefaultGame.ini</code>, section <code>[/Script/ArcRmlUI.ArcRmlUISettings]</code>):</p>
-<table>
-<thead>
-<tr>
-<th>Setting</th>
-<th>ini key</th>
-<th>What it does</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Font Sheets</td>
-<td><code>+FontSheets=/Game/UI/Rml/Fonts/Fonts.rcss</code></td>
-<td>One line per font sheet, by package path.</td>
-</tr>
-<tr>
-<td>Fallback Font Family</td>
-<td><code>FallbackFontFamily=Arc Samples Sans</code></td>
-<td>The family text is drawn with when no style sets one.</td>
-</tr>
-<tr>
-<td>Generic Font Families</td>
-<td><code>GenericFontFamilies=(("sans-serif", "Arc Samples Sans"))</code></td>
-<td>Maps a generic name such as <code>sans-serif</code> to a declared family.</td>
-</tr>
-</tbody>
-</table>
-<p>The family in the last two rows must be one that a listed font sheet declares; a name no sheet declares has no effect.
-These settings take effect after an editor restart.</p>
+<p>Link it in the document's <code>&lt;head&gt;</code>:</p>
+<div class="highlight"><pre><span></span><code><span class="p">&lt;</span><span class="nt">link</span> <span class="na">type</span><span class="o">=</span><span class="s">"text/rcss"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/ArcRmlUISamples/UI/Rml/Fonts/Fonts.rcss"</span><span class="p">/&gt;</span>
+</code></pre></div>
+<p><code>-rmlui-generic: sans-serif</code> maps the generic family <code>sans-serif</code> to this face. <code>-rmlui-fallback-face: true</code> marks it
+as a fallback face: text whose style sets no family is drawn with it. A family no linked sheet declares has no face.</p>
 <h2 id="layers">Layers<a class="headerlink" href="#layers" title="Permanent link">&para;</a></h2>
 <p>A document opens on a layer, a <code>UI.Layer.*</code> gameplay tag named by <code>&lt;meta name="layer"&gt;</code>; <a href="../documents/#layers">Documents</a>
 explains them. The plugin defines four tags, <code>UI.Layer.Game</code>, <code>UI.Layer.GameMenu</code>, <code>UI.Layer.Menu</code> and
@@ -2399,7 +2405,7 @@ covers navigation, hotkeys and a document's own mapping context.</p>
   <a href="https://github.com/iniside/ArcLunzoSamples">Arc Lunzo Samples</a> repository). The cook packages them when that
   Game Feature plugin is enabled on the platform, so they need no entry in <strong>Paths to Package</strong>. A path outside the plugin
   is a cook error.</li>
-<li>The font sheets always ship.</li>
+<li>A font sheet ships as a linked sheet of a shipped document, with the files its <code>@font-face</code> rules name.</li>
 </ul>
 
 

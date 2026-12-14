@@ -1479,6 +1479,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2368,7 +2395,7 @@ any <code>:model</code> nesting; a longer path such as <code>'events.Child'</cod
 </code></pre></div>
 <p>Numeric parameters take numbers and numeric text, and bool, text, name and <code>FText</code> parameters convert. An object
 parameter takes <code>'vm:&lt;model&gt;.&lt;path&gt;'</code>, the path of a view model reachable from a declared model, as in
-<code>call('events', 'Select', 'vm:events.Children[1]')</code>. <code>'target:data-x'</code> passes the <code>data-x</code> attribute of the element that has the
+<code>call('events', 'Select', 'vm:events.Children[1]')</code>. <code>'vm:null'</code> passes null, and no view model may be named <code>null</code>; a bare <code>'vm:'</code> is an error. <code>'target:data-x'</code> passes the <code>data-x</code> attribute of the element that has the
 handler, as in <code>call('events', 'Choose', 'target:data-id')</code>.</p>
 <h3 id="arguments-from-the-element">Arguments from the element<a class="headerlink" href="#arguments-from-the-element" title="Permanent link">&para;</a></h3>
 <p>An argument is an expression, so a call can pass what the element knows: the row and index of a <code>:for</code>

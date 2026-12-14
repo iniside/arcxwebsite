@@ -1314,6 +1314,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2742,12 +2769,17 @@ HTML and CSS</a>.</p>
 <tr>
 <td><code>filter</code>, <code>backdrop-filter</code></td>
 <td>supported</td>
-<td><code>blur</code>, <code>brightness</code>, <code>contrast</code>, <code>drop-shadow</code>, <code>grayscale</code>, <code>hue-rotate</code>, <code>invert</code>, <code>opacity</code>, <code>saturate</code>, <code>sepia</code>.</td>
+<td><code>blur</code>, <code>brightness</code>, <code>contrast</code>, <code>drop-shadow</code>, <code>grayscale</code>, <code>hue-rotate</code>, <code>invert</code>, <code>opacity</code>, <code>saturate</code>, <code>sepia</code>; <code>url(#id)</code> only on a node inside an inline <code>&lt;svg&gt;</code> (<a href="../images/#what-an-svg-can-contain">Images</a>).</td>
 </tr>
 <tr>
 <td><code>mix-blend-mode</code></td>
-<td>parsed, no effect</td>
-<td>Any value other than <code>normal</code> only makes the element a stacking context; nothing is blended.</td>
+<td>supported</td>
+<td>The 16 CSS modes and <code>plus-lighter</code>, on HTML elements and inline <code>&lt;svg&gt;</code> nodes. A non-<code>normal</code> element blends with its isolated group; the document's own group is the game scene. A composited layer never holds a blended element.</td>
+</tr>
+<tr>
+<td><code>isolation</code></td>
+<td>supported</td>
+<td><code>auto</code>, <code>isolate</code>; <code>isolate</code> makes a stacking context that isolates blended descendants.</td>
 </tr>
 <tr>
 <td><code>accent-color</code>, <code>appearance</code></td>
@@ -2893,7 +2925,7 @@ HTML and CSS</a>.</p>
 <tr>
 <td><code>nav</code>, <code>nav-up</code>, <code>nav-right</code>, <code>nav-down</code>, <code>nav-left</code>, <code>tab-index</code></td>
 <td>RmlUi-only</td>
-<td><code>tab-index</code> (<code>none</code> or <code>auto</code>) and <code>nav</code> decide whether an element is a stop for the arrow keys and where each arrow goes. The default style sheet gives its controls <code>nav: auto</code>; a <code>div</code> or <code>span</code> needs <code>tab-index: auto; nav: auto</code> to be a stop; see <a href="../navigation/">Navigation</a>.</td>
+<td><code>tab-index</code> (<code>none</code>, <code>auto</code> (also written <code>0</code>) or <code>-1</code>; <code>-1</code> takes focus by click and Enter/Space clicks it once focused, but it is no stop for Tab or the arrow keys) and <code>nav</code> decide whether an element is a stop for the arrow keys and where each arrow goes. The default style sheet gives its controls <code>nav: auto</code>; a <code>div</code> or <code>span</code> needs <code>tab-index: auto; nav: auto</code> to be a stop; see <a href="../navigation/">Navigation</a>.</td>
 </tr>
 <tr>
 <td><code>-rmlui-direction</code>, <code>-rmlui-language</code>, <code>-rmlui-object-position-*</code>, <code>-rmlui-scrollbar-*-color</code></td>
@@ -2915,7 +2947,7 @@ one is dropped with the warning "unknown property", except <code>tab-size</code>
 <tbody>
 <tr>
 <td>Layout</td>
-<td><code>position: sticky</code>, <code>columns</code> and <code>column-*</code>, <code>table-layout</code>, <code>caption-side</code>, <code>empty-cells</code>, <code>contain</code>, <code>content-visibility</code>, <code>isolation</code>, <code>zoom</code>, <code>all</code></td>
+<td><code>position: sticky</code>, <code>columns</code> and <code>column-*</code>, <code>table-layout</code>, <code>caption-side</code>, <code>empty-cells</code>, <code>contain</code>, <code>content-visibility</code>, <code>zoom</code>, <code>all</code></td>
 </tr>
 <tr>
 <td>Writing</td>
@@ -3101,7 +3133,7 @@ developers meet: <code>outline: auto</code>, <code>appearance: button</code>, <c
 <tr>
 <td><code>:hover</code>, <code>:active</code>, <code>:focus</code>, <code>:focus-visible</code>, <code>:focus-within</code>, <code>:checked</code>, <code>:disabled</code>, <code>:enabled</code>, <code>:placeholder-shown</code>, <code>:required</code>, <code>:optional</code>, <code>:read-only</code>, <code>:read-write</code></td>
 <td>supported</td>
-<td></td>
+<td><code>:focus-visible</code> as Chrome: keyboard, gamepad and spatial navigation match it, a pointer press does not (text fields excepted), a <code>:focus-request</code> only after keyboard or gamepad input.</td>
 </tr>
 <tr>
 <td><code>:selected</code>, <code>:drag</code></td>

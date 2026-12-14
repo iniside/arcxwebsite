@@ -1451,6 +1451,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2389,10 +2416,12 @@ when the document is compiled (<a href="../components/">Components</a>).</p>
   reads only the compiled files and ships no sources (<a href="../concepts/#compiled-files">Compiled files</a>).</li>
 <li>Images can be Unreal texture assets (<code>asset:</code>), and image files and SVGs are decoded in the background
   (<a href="../images/#drawing-is-asynchronous">Images</a>).</li>
-<li>SVG comes from RmlUi's SVG plugin with lunasvg: <code>&lt;svg&gt;</code> with a file or inline content, and the <code>svg</code> decorator. The
-  fork makes an SVG follow the element's <code>color</code> through <code>currentColor</code>, adds <code>stroke-width</code>, <code>object-fit</code> and
-  <code>object-position</code>, and keeps the last image while a new size or colour is drawn. <code>&lt;img&gt;</code> does not draw SVG, and
-  filters and animation inside an SVG are not drawn (<a href="../images/#svg">SVG</a>).</li>
+<li>File-backed <code>&lt;svg src="..."&gt;</code> and the <code>svg</code> decorator use RmlUi's SVG plugin with lunasvg: they follow the element's
+  <code>color</code> through <code>currentColor</code>, support <code>stroke-width</code>, <code>object-fit</code> and <code>object-position</code>, and keep the last image
+  while a new size or colour draws. Inline <code>&lt;svg&gt;</code> without <code>src</code> parses its children as DOM elements styled and
+  animated by CSS (including <code>:hover</code>, transitions, <code>@keyframes</code>, <code>fill</code>, <code>stroke</code>, <code>stroke-dasharray</code>,
+  <code>stroke-dashoffset</code>, gradients, clip paths, masks, and text) and draws them as tessellated geometry. <code>&lt;img&gt;</code> does not
+  draw SVG, and SVG filters, markers, patterns, <code>foreignObject</code>, and SMIL <code>&lt;animate&gt;</code> are not drawn (<a href="../images/#svg">SVG</a>).</li>
 <li><code>loc</code> puts a text into a String Table and follows the culture (<a href="../localization/">Localization</a>).</li>
 <li><a href="../frames-and-tabs/">Frames and tabs</a>, <a href="../keep-alive/">keep-alive and preload</a>, <a href="../sounds/">UI sounds</a> and
   <a href="../drag-and-drop/">drag and drop</a> by mouse or pad.</li>

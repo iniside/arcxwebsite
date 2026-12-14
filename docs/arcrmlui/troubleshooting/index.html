@@ -1314,6 +1314,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2320,11 +2347,12 @@
 <p>Symptom, cause and fix for what stops a <a href="../documents/">document</a> from showing or reacting. Quoted text is part of the log line (most lines start <code>ArcRmlUI:</code>);
 the log category is <code>LogArcRmlUI</code>, see <a href="#where-to-look">Where to look</a>.</p>
 <h2 id="no-text-is-drawn">No text is drawn<a class="headerlink" href="#no-text-is-drawn" title="Permanent link">&para;</a></h2>
-<p>Cause: no loaded font matches the element's <code>font-family</code>, or none is set. The log has a warning that starts
+<p>Cause: no face of the document's linked style sheets matches the element's <code>font-family</code>, or none is set. The log has a warning that starts
 <code>RmlUi: No font face defined.</code>. It continues either <code>Missing 'font-family' property</code>, or with RmlUi's long message that says the specified font face has to be "successfully loaded" and names the family.</p>
-<p>Fix: declare a font sheet and name its family in a style sheet (<a href="../project-setup/#fonts">Project setup, Fonts</a>). A
-font sheet that fails to load logs <code>ArcRmlUI: font sheet '&lt;path&gt;' in the ArcRmlUI setting FontSheets does not exist</code>
-(or <code>is not a package path</code> (<a href="../glossary/#package-path">package path</a>), <code>is unusable</code>), and a face that fails logs <code>failed to load font face</code>.</p>
+<p>Fix: link a font sheet that declares the family in the document's head (<a href="../project-setup/#fonts">Project setup, Fonts</a>).
+The settings <code>GenericFontFamilies</code>, <code>FallbackFontFamily</code> and <code>FontSheets</code> no longer exist: delete their lines from
+<code>[/Script/ArcRmlUI.ArcRmlUISettings]</code> in <code>Config/DefaultGame.ini</code>, and map a generic family with <code>-rmlui-generic</code> and mark the fallback
+with <code>-rmlui-fallback-face</code> in the font sheet.</p>
 <h2 id="the-document-does-not-open">The document does not open<a class="headerlink" href="#the-document-does-not-open" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong><code>OpenDocument</code> returns false</strong> for an empty path, an unreadable <a href="../documents/#the-head">head</a> and while the world is
@@ -2396,6 +2424,10 @@ with its Set node, which the editor titles <strong>SET w/ Broadcast</strong> (<a
 <tr>
 <td><code>'&lt;Function&gt;' object parameter '&lt;name&gt;' takes a 'vm:&lt;path&gt;' argument</code></td>
 <td>An object parameter needs <code>'vm:&lt;path&gt;'</code>.</td>
+</tr>
+<tr>
+<td><code>'&lt;document&gt;' '&lt;Function&gt;' argument 'vm:' names no view model; write 'vm:null' for null</code></td>
+<td>The argument is a bare <code>'vm:'</code>. Write <code>'vm:null'</code> to pass null.</td>
 </tr>
 <tr>
 <td><code>call('&lt;path&gt;', '&lt;Function&gt;') targets unknown view model</code></td>

@@ -944,6 +944,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#bindings-on-inline-svg" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bindings on inline SVG
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -1454,6 +1465,33 @@
     
   
   World markers
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
 
     
   </span>
@@ -2299,6 +2337,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#bindings-on-inline-svg" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Bindings on inline SVG
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -2775,6 +2824,25 @@ the elements for a window of entries and leaves the rest as data. The VirtualLis
 <li>Two spacer elements before and after the rows give the scroll bar its length. They count as siblings, so
   <code>:first-child</code>, <code>:nth-child</code>, <code>+</code> and <code>~</code> on a row count them too. Style rows by class.</li>
 <li>On a <code>dc-import</code>, put <code>:virtual</code> on the host wrapper with <code>:for</code> (<a href="../components/">Components</a>).</li>
+</ul>
+<h2 id="bindings-on-inline-svg">Bindings on inline SVG<a class="headerlink" href="#bindings-on-inline-svg" title="Permanent link">&para;</a></h2>
+<p><code>:</code>, <code>class:*</code>, <code>style:*</code> and <code>attr:*</code> work on the nodes of an inline <code>&lt;svg&gt;</code> as on HTML elements. The SvgViewModel sample
+(<a href="../../../../../ArcRmlUIHost/Plugins/ArcRmlUISamples/Content/UI/Rml/SvgViewModel/SvgViewModel.rml"><code>SvgViewModel.rml</code></a>) drives a HUD from the
+fields <code>Health</code>, <code>Charge</code>, <code>Heading</code> and <code>bAlert</code>; range inputs and a checkbox write them back:</p>
+<div class="highlight"><span class="filename">SvgViewModel.rml</span><pre><span></span><code><span class="p">&lt;</span><span class="nt">g</span> <span class="na">class</span><span class="o">=</span><span class="s">"svm-panel"</span> <span class="na">class:alert</span><span class="o">=</span><span class="s">"sv.bAlert"</span><span class="p">&gt;</span>
+    <span class="p">&lt;</span><span class="nt">rect</span> <span class="na">class</span><span class="o">=</span><span class="s">"svm-bar-fill"</span> <span class="na">x</span><span class="o">=</span><span class="s">"40"</span> <span class="na">y</span><span class="o">=</span><span class="s">"62"</span> <span class="na">height</span><span class="o">=</span><span class="s">"14"</span>
+        <span class="na">attr:width</span><span class="o">=</span><span class="s">"sv.Health * 200"</span>
+        <span class="na">style:fill</span><span class="o">=</span><span class="s">"sv.Health &gt; 0.5 ? '#22c55e' : (sv.Health &gt; 0.25 ? '#f59e0b' : '#ef4444')"</span><span class="p">/&gt;</span>
+    <span class="p">&lt;</span><span class="nt">circle</span> <span class="na">class</span><span class="o">=</span><span class="s">"svm-ring"</span> <span class="na">r</span><span class="o">=</span><span class="s">"38"</span> <span class="na">pathLength</span><span class="o">=</span><span class="s">"1"</span> <span class="na">style:stroke-dashoffset</span><span class="o">=</span><span class="s">"1 - sv.Charge"</span><span class="p">/&gt;</span>
+    <span class="p">&lt;</span><span class="nt">g</span> <span class="na">class</span><span class="o">=</span><span class="s">"svm-needle"</span> <span class="na">style:transform</span><span class="o">=</span><span class="s">"'rotate(' + sv.Heading + 'deg)'"</span><span class="p">&gt;</span>...<span class="p">&lt;/</span><span class="nt">g</span><span class="p">&gt;</span>
+<span class="p">&lt;/</span><span class="nt">g</span><span class="p">&gt;</span>
+</code></pre></div>
+<p>Cost of a change per binding (inline <code>&lt;svg&gt;</code> limits in <a href="../../../../../Engine/Plugins/Marketplace/ArcRmlUI/.agents/contracts/limits/"><code>limits.md</code></a>):</p>
+<ul>
+<li>Paint (<code>fill</code>, <code>stroke</code>, their opacities, <code>opacity</code>, <code>color</code>): cheap, only the colours of the drawn shapes change. The <code>style:fill</code> of the bar is of this kind, unless a paint changes kind (none, solid, gradient).</li>
+<li>Transform (<code>transform</code>, <code>translate</code>, <code>rotate</code>, <code>scale</code>, <code>transform-origin</code>): cheap, the drawn shapes move by a transform. The compass needle is of this kind; a skew, a non-uniform scale, a clip, a mask or a <code>&lt;use&gt;</code> makes it rebuild the whole <code>&lt;svg&gt;</code>.</li>
+<li>Geometry (<code>attr:width</code>, <code>d</code>, <code>points</code>, <code>r</code>) and other properties (<code>stroke-dashoffset</code> of the ring) are not on the cheap lists, so the shapes are built again. Bind them to values that change by user action, not every frame.</li>
+<li><code>class:alert</code> restyles through the <code>&lt;style&gt;</code> inside the <code>&lt;svg&gt;</code>, a document-wide sheet; what the class changes decides the cost by the rules above.</li>
 </ul>
 
 

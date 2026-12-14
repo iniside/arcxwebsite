@@ -1451,6 +1451,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../world-documents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  World documents
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../display-and-players/" class="md-nav__link">
         
   
@@ -2273,7 +2300,7 @@
 
 
 <h1 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
-<p>Start here to see a first document open and close with the least setup: the samples plugin and its font sheet. The
+<p>Start here to see a first document open and close with the least setup: the samples plugin. The
 document is the FirstScreen sample, a title and a line of text with no <a href="../glossary/#view-model">view model</a>. Install the
 <a href="../samples/">samples plugin</a> to run it as it is, or copy its files into your own project.</p>
 <h2 id="before-you-start">Before you start<a class="headerlink" href="#before-you-start" title="Permanent link">&para;</a></h2>
@@ -2286,8 +2313,6 @@ pick the plugin's folder, such as <code>ArcRmlUISamples</code>, under <strong>Pl
 <p>The samples plugin has C++ code, so the project must be a C++ project.</p>
 <ol>
 <li>Copy the <code>ArcRmlUISamples</code> plugin folder into your project's <code>Plugins</code> folder.</li>
-<li>In <code>Config/DefaultGame.ini</code>, add the samples' font sheet (the text needs a font, see the warning below):
-   <code>+FontSheets=/ArcRmlUISamples/UI/Rml/Fonts/Fonts.rcss</code> under <code>[/Script/ArcRmlUI.ArcRmlUISettings]</code>.</li>
 <li>Add the <a href="../project-setup/#input-for-menus">input setup</a>: the list of samples is a <code>menu</code> document that takes keys
    and the gamepad, and without the setup its open logs <code>no keys are mapped to the CommonUI Enhanced Input back action</code>.
    The ini blocks at the end of that section use the samples' own input assets.</li>
@@ -2304,8 +2329,8 @@ pick the plugin's folder, such as <code>ArcRmlUISamples</code>, under <strong>Pl
 <div class="admonition warning">
 <p class="admonition-title">Text needs a font</p>
 <p>The plugin ships no font. A text element whose <code>font-family</code> names no loaded font draws nothing and logs a
-warning that starts "No font face defined". Declare a font sheet first
-(<a href="../project-setup/#fonts">Project setup, Fonts</a>); the samples' sheet is step 2 above.</p>
+warning that starts "No font face defined". Link a font sheet in the document's head
+(<a href="../project-setup/#fonts">Project setup, Fonts</a>); FirstScreen links the samples' sheet.</p>
 </div>
 <p>Without playing, double-click
 <code>FirstScreen.rml</code> in the Content Browser: the <a href="../editor-preview/#open-the-preview-tab">editor preview</a> opens it.</p>
@@ -2330,6 +2355,7 @@ opens:</p>
     <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>First screen<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"layer"</span> <span class="na">content</span><span class="o">=</span><span class="s">"UI.Layer.Game"</span><span class="p">/&gt;</span>
     <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">"input-mode"</span> <span class="na">content</span><span class="o">=</span><span class="s">"game"</span><span class="p">/&gt;</span>
+    <span class="p">&lt;</span><span class="nt">link</span> <span class="na">type</span><span class="o">=</span><span class="s">"text/rcss"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/ArcRmlUISamples/UI/Rml/Fonts/Fonts.rcss"</span><span class="p">/&gt;</span>
     <span class="p">&lt;</span><span class="nt">link</span> <span class="na">type</span><span class="o">=</span><span class="s">"text/rcss"</span> <span class="na">href</span><span class="o">=</span><span class="s">"/ArcRmlUISamples/UI/Rml/Shared/Samples.rcss"</span><span class="p">/&gt;</span>
     <span class="p">&lt;</span><span class="nt">link</span> <span class="na">type</span><span class="o">=</span><span class="s">"text/rcss"</span> <span class="na">href</span><span class="o">=</span><span class="s">"FirstScreen.rcss"</span><span class="p">/&gt;</span>
 <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>
@@ -2367,9 +2393,9 @@ text style with the family the samples' <a href="../project-setup/#fonts">font s
 <p>To use the files without the samples plugin, copy them to, for example, <code>Content/UI/Rml/FirstScreen/</code>; the document's
 path becomes <code>/Game/UI/Rml/FirstScreen/FirstScreen.rml</code>. Then change two things so the text draws:</p>
 <ul>
-<li>Replace the <code>Samples.rcss</code> link with a style sheet of your own whose <code>font-family</code> names a font declared in your
-  <strong>Font Sheets</strong> (<a href="../project-setup/#fonts">Project setup, Fonts</a>). The <code>'Arc Samples Sans'</code> family exists only while
-  the samples' font sheet is listed.</li>
+<li>Replace the <code>Samples.rcss</code> link with a style sheet of your own, and the <code>Fonts.rcss</code> link with a font sheet that
+  declares the <code>font-family</code> your style sheet names (<a href="../project-setup/#fonts">Project setup, Fonts</a>). The
+  <code>'Arc Samples Sans'</code> family exists only in a document that links the samples' font sheet.</li>
 <li>Use the new path in the open call of <a href="#open-and-close-it">Open and close it</a> instead of <code>/ArcRmlUISamples/UI/Rml/FirstScreen/FirstScreen.rml</code>.</li>
 </ul>
 <p>The quickest way to try your own file is the console: <code>ArcRml.Open /Game/UI/Rml/FirstScreen/FirstScreen.rml</code> opens it
